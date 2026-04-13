@@ -1,0 +1,16 @@
+{
+  "framework": "NIST SP 800-53",
+  "version": "Rev 5",
+  "items": [
+    {"id": "AC-1", "title": "Access Control Policy", "description": "Is a formal access control policy documented, approved, and communicated to all personnel?", "risk": "HIGH"},
+    {"id": "AC-2", "title": "Account Management", "description": "Are user accounts formally managed? Are unused accounts disabled within 30 days?", "risk": "HIGH"},
+    {"id": "AU-2", "title": "Audit Events", "description": "Are security-relevant events identified and logged consistently across all systems?", "risk": "HIGH"},
+    {"id": "AU-9", "title": "Protection of Audit Information", "description": "Are audit logs protected from unauthorized access, modification, or deletion?", "risk": "MEDIUM"},
+    {"id": "CA-7", "title": "Continuous Monitoring", "description": "Is there a continuous monitoring strategy? Are security controls assessed on an ongoing basis?", "risk": "HIGH"},
+    {"id": "CM-6", "title": "Configuration Settings", "description": "Are security configuration settings documented and enforced for all systems?", "risk": "MEDIUM"},
+    {"id": "IA-2", "title": "Identification and Authentication", "description": "Is multi-factor authentication required for all privileged accounts and remote access?", "risk": "CRITICAL"},
+    {"id": "IR-4", "title": "Incident Handling", "description": "Is there a documented incident response plan? Has it been tested in the last 12 months?", "risk": "HIGH"},
+    {"id": "SC-8", "title": "Transmission Confidentiality and Integrity", "description": "Is all data in transit encrypted using current standards (TLS 1.2+)?", "risk": "HIGH"},
+    {"id": "SI-3", "title": "Malicious Code Protection", "description": "Is anti-malware deployed and updated on all endpoints? Are scans run regularly?", "risk": "HIGH"}
+  ]
+}

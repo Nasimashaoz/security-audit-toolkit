@@ -1,0 +1,16 @@
+{
+  "framework": "ISO 27001",
+  "version": "2022",
+  "items": [
+    {"id": "A.5.1", "title": "Policies for Information Security", "description": "Are information security policies defined, approved by management, and communicated to all staff?", "risk": "HIGH"},
+    {"id": "A.6.1", "title": "Screening", "description": "Are background verification checks conducted on all employees and contractors before onboarding?", "risk": "HIGH"},
+    {"id": "A.8.2", "title": "Privileged Access Rights", "description": "Are privileged access rights restricted, reviewed regularly, and granted on a need-to-use basis?", "risk": "CRITICAL"},
+    {"id": "A.8.5", "title": "Secure Authentication", "description": "Are secure authentication procedures implemented, including MFA for sensitive systems?", "risk": "CRITICAL"},
+    {"id": "A.8.7", "title": "Protection Against Malware", "description": "Are controls against malware implemented and supported by user awareness training?", "risk": "HIGH"},
+    {"id": "A.8.13", "title": "Information Backup", "description": "Are backup copies of information maintained and tested regularly for recoverability?", "risk": "HIGH"},
+    {"id": "A.8.16", "title": "Monitoring Activities", "description": "Are networks, systems, and applications monitored for anomalous behaviour?", "risk": "HIGH"},
+    {"id": "A.8.24", "title": "Use of Cryptography", "description": "Is cryptography used appropriately to protect confidentiality and integrity of information?", "risk": "HIGH"},
+    {"id": "A.8.28", "title": "Secure Coding", "description": "Are secure coding principles applied? Is security testing performed during development?", "risk": "MEDIUM"},
+    {"id": "A.8.32", "title": "Change Management", "description": "Are changes to systems managed via a formal change management procedure?", "risk": "MEDIUM"}
+  ]
+}

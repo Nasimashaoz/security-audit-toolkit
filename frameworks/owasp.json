@@ -1,0 +1,16 @@
+{
+  "framework": "OWASP Top 10",
+  "version": "2021",
+  "items": [
+    {"id": "A01", "title": "Broken Access Control", "description": "Are access controls enforced on all endpoints and functions? Are there privilege escalation paths?", "risk": "CRITICAL"},
+    {"id": "A02", "title": "Cryptographic Failures", "description": "Is sensitive data encrypted in transit and at rest? Are weak/deprecated algorithms in use?", "risk": "CRITICAL"},
+    {"id": "A03", "title": "Injection", "description": "Is user input validated and sanitized? Are parameterized queries used for DB interactions?", "risk": "CRITICAL"},
+    {"id": "A04", "title": "Insecure Design", "description": "Has the system been threat-modeled? Are secure design patterns followed during development?", "risk": "HIGH"},
+    {"id": "A05", "title": "Security Misconfiguration", "description": "Are default credentials changed? Are unnecessary features, ports, and services disabled?", "risk": "HIGH"},
+    {"id": "A06", "title": "Vulnerable and Outdated Components", "description": "Are all dependencies up to date? Is there a process for tracking CVEs in third-party libraries?", "risk": "HIGH"},
+    {"id": "A07", "title": "Identification and Authentication Failures", "description": "Is MFA enabled? Are session tokens properly managed and invalidated on logout?", "risk": "HIGH"},
+    {"id": "A08", "title": "Software and Data Integrity Failures", "description": "Is the CI/CD pipeline secured? Are software updates and plugins verified before installation?", "risk": "MEDIUM"},
+    {"id": "A09", "title": "Security Logging and Monitoring Failures", "description": "Are security events logged? Is there alerting for suspicious activity and failed logins?", "risk": "MEDIUM"},
+    {"id": "A10", "title": "Server-Side Request Forgery (SSRF)", "description": "Are outgoing requests from the server validated? Is access to internal resources restricted?", "risk": "HIGH"}
+  ]
+}
