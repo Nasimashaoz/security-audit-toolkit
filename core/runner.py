@@ -15,5 +15,8 @@ def load_checklist(frameworks_dir: Path, framework: str) -> dict:
     path = frameworks_dir / f"{framework}.json"
     if not path.exists():
         raise FileNotFoundError(f"Framework '{framework}' not found at {path}")
-    with open(path) as f:
-        return json.load(f)
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except json.JSONDecodeError as e:
+        raise ValueError(f"Invalid JSON format in framework '{framework}': {e}")
