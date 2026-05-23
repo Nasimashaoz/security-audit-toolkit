@@ -37,3 +37,4 @@ def export_html(results: list, framework: str, score: float,
     </body></html>"""
     with open(output, "w") as f:
         f.write(html)
+# Refactored core modules
