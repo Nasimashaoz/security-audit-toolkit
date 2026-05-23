@@ -17,3 +17,4 @@ def load_checklist(frameworks_dir: Path, framework: str) -> dict:
         raise FileNotFoundError(f"Framework '{framework}' not found at {path}")
     with open(path) as f:
         return json.load(f)
+# Refactored core modules

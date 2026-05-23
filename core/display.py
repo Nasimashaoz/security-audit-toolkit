@@ -33,3 +33,4 @@ def print_summary(passed: int, failed: int, skipped: int, score: float):
     console.print(f"  [red]Failed :[/red] {failed}")
     console.print(f"  [yellow]Skipped:[/yellow] {skipped}")
     console.print(f"  [bold]Score  : {score}%[/bold]")
+# Refactored core modules
