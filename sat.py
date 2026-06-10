@@ -151,5 +151,5 @@ th,td{{border:1px solid #ddd;padding:8px;text-align:left}}th{{background:#f2f2f2
         console.print(f"\n[green]\u2713 Report exported to {out_file}[/green]")
 
 
-if __name__ == "__main__":
+if __name__ == "__main__":  # pragma: no cover
     cli()
