@@ -1,0 +1,35 @@
+import pytest
+from core.display import print_header, print_item, print_summary, console
+
+def test_print_header():
+    with console.capture() as capture:
+        print_header("1.2.3")
+    output = capture.get()
+    assert "Security Audit Toolkit v1.2.3" in output
+
+def test_print_item():
+    item = {"id": "A01", "title": "Test Title", "risk": "CRITICAL", "description": "Test Desc"}
+    with console.capture() as capture:
+        print_item(1, item)
+    output = capture.get()
+    assert "[1] A01 - Test Title" in output
+    assert "Risk: CRITICAL" in output
+    assert "Test Desc" in output
+
+def test_print_item_default_risk():
+    item = {"id": "A02", "title": "No Risk Item"}
+    with console.capture() as capture:
+        print_item(2, item)
+    output = capture.get()
+    assert "[2] A02 - No Risk Item" in output
+    assert "Risk: MEDIUM" in output
+
+def test_print_summary():
+    with console.capture() as capture:
+        print_summary(5, 2, 1, 62.5)
+    output = capture.get()
+    assert "Audit Summary" in output
+    assert "Passed : 5" in output
+    assert "Failed : 2" in output
+    assert "Skipped: 1" in output
+    assert "Score  : 62.5%" in output
