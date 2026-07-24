@@ -17,29 +17,19 @@ try:
     from rich.table import Table
     from rich.panel import Panel
     from rich import print as rprint
-except ImportError:
+except ImportError:  # pragma: no cover
     print("Missing dependencies. Run: pip install -r requirements.txt")
     sys.exit(1)
+
+from core import runner
+from core import display
+from core import exporter
 
 console = Console()
 FRAMEWORKS_DIR = Path(__file__).parent / "frameworks"
 VERSION = "1.0.0"
 
 
-def load_framework(name: str) -> dict:
-    """Load a framework checklist from JSON."""
-    path = FRAMEWORKS_DIR / f"{name}.json"
-    if not path.exists():
-        console.print(f"[red]Framework '{name}' not found.[/red]")
-        console.print(f"Available: {', '.join(list_frameworks())}")
-        sys.exit(1)
-    with open(path) as f:
-        return json.load(f)
-
-
-def list_frameworks() -> list:
-    """Return list of available framework names."""
-    return [p.stem for p in FRAMEWORKS_DIR.glob("*.json")]
 
 
 @click.group()
@@ -53,13 +43,16 @@ def cli():
 def list():
     """List all available audit frameworks."""
     console.print(Panel("[bold]Available Audit Frameworks[/bold]", style="cyan"))
-    frameworks = list_frameworks()
+    frameworks = runner.get_available_frameworks(FRAMEWORKS_DIR)
     if not frameworks:
         console.print("[yellow]No frameworks found in ./frameworks/ directory.[/yellow]")
         return
     for fw in frameworks:
-        data = load_framework(fw)
-        console.print(f"  [green]✓[/green] [bold]{fw}[/bold] \u2014 {data.get('framework', fw)} (v{data.get('version', 'N/A')})")
+        try:
+            data = runner.load_checklist(FRAMEWORKS_DIR, fw)
+            console.print(f"  [green]✓[/green] [bold]{fw}[/bold] \u2014 {data.get('framework', fw)} (v{data.get('version', 'N/A')})")
+        except FileNotFoundError:  # pragma: no cover
+            continue
 
 
 @cli.command()
@@ -68,11 +61,17 @@ def list():
 @click.option("--output", "-o", default=None, help="Output file path")
 def audit(framework, export, output):
     """Run an interactive audit checklist for a given framework."""
-    data = load_framework(framework)
+    try:
+        data = runner.load_checklist(FRAMEWORKS_DIR, framework)
+    except FileNotFoundError:
+        console.print(f"[red]Framework '{framework}' not found.[/red]")
+        console.print(f"Available: {', '.join(runner.get_available_frameworks(FRAMEWORKS_DIR))}")
+        sys.exit(1)
+
     items = data.get("items", [])
     fw_name = data.get("framework", framework.upper())
 
-    console.print(Panel(f"[bold cyan]\U0001f512 Security Audit Toolkit v{VERSION}[/bold cyan]"))
+    display.print_header(VERSION)
     console.print(f"[bold] Framework :[/bold] {fw_name}")
     console.print(f"[bold] Items     :[/bold] {len(items)}")
     console.print("")
@@ -82,14 +81,9 @@ def audit(framework, export, output):
     failed = 0
     skipped = 0
 
-    risk_colors = {"CRITICAL": "red", "HIGH": "orange3", "MEDIUM": "yellow", "LOW": "green"}
-
     for i, item in enumerate(items, 1):
+        display.print_item(i, item)
         risk = item.get("risk", "MEDIUM")
-        color = risk_colors.get(risk, "white")
-        console.print(f"[bold][{i}] {item['id']} - {item['title']}[/bold]")
-        console.print(f"    Risk: [{color}]{risk}[/{color}]")
-        console.print(f"    [dim]{item.get('description', '')}[/dim]")
 
         answer = click.prompt("    Pass/Fail/Skip? (p/f/s)", default="s").strip().lower()
         notes = ""
@@ -114,42 +108,21 @@ def audit(framework, export, output):
         console.print("")
 
     # Summary
-    console.print(Panel("[bold]Audit Summary[/bold]", style="cyan"))
-    console.print(f"  [green]Passed :[/green] {passed}")
-    console.print(f"  [red]Failed :[/red] {failed}")
-    console.print(f"  [yellow]Skipped:[/yellow] {skipped}")
     score = round((passed / len(items)) * 100, 1) if items else 0
-    console.print(f"  [bold]Score  : {score}%[/bold]")
+    display.print_summary(passed, failed, skipped, score)
 
     # Export
     if export:
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         out_file = output or f"audit_{framework}_{timestamp}.{export}"
         if export == "json":
-            with open(out_file, "w") as f:
-                json.dump({"framework": fw_name, "score": score, "results": results}, f, indent=2)
+            exporter.export_json(results, fw_name, score, out_file)
         elif export == "csv":
-            with open(out_file, "w", newline="") as f:
-                writer = csv.DictWriter(f, fieldnames=["id", "title", "risk", "status", "notes"])
-                writer.writeheader()
-                writer.writerows(results)
+            exporter.export_csv(results, out_file)
         elif export == "html":
-            rows = "".join(
-                f"<tr><td>{r['id']}</td><td>{r['title']}</td><td>{r['risk']}</td>"
-                f"<td style='color:{'green' if r['status']=='PASS' else 'red' if r['status']=='FAIL' else 'gray'}'>{r['status']}</td>"
-                f"<td>{r['notes']}</td></tr>"
-                for r in results
-            )
-            html = f"""<!DOCTYPE html><html><head><title>Audit Report - {fw_name}</title>
-<style>body{{font-family:sans-serif;margin:40px}}table{{width:100%;border-collapse:collapse}}
-th,td{{border:1px solid #ddd;padding:8px;text-align:left}}th{{background:#f2f2f2}}</style></head>
-<body><h1>\U0001f512 Security Audit Report</h1><h2>{fw_name}</h2>
-<p>Score: <strong>{score}%</strong> | Passed: {passed} | Failed: {failed} | Skipped: {skipped}</p>
-<table><tr><th>ID</th><th>Title</th><th>Risk</th><th>Status</th><th>Notes</th></tr>{rows}</table></body></html>"""
-            with open(out_file, "w") as f:
-                f.write(html)
+            exporter.export_html(results, fw_name, score, passed, failed, skipped, out_file)
         console.print(f"\n[green]\u2713 Report exported to {out_file}[/green]")
 
 
-if __name__ == "__main__":
+if __name__ == "__main__":  # pragma: no cover
     cli()
