@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Coverage
+.coverage
+htmlcov/
+
+# Audit reports
+audit_*.json
+audit_*.csv
+audit_*.html
