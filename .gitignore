@@ -1,0 +1,7 @@
+__pycache__/
+.coverage
+htmlcov/
+.pytest_cache/
+audit_*.json
+audit_*.csv
+audit_*.html
