@@ -1,0 +1,24 @@
+#!/usr/bin/expect -f
+set timeout -1
+spawn python sat.py audit -f owasp -o /dev/null -e json
+expect -re {Pass/Fail/Skip\? \(p/f/s\)}
+send "s\r"
+expect -re {Pass/Fail/Skip\? \(p/f/s\)}
+send "s\r"
+expect -re {Pass/Fail/Skip\? \(p/f/s\)}
+send "s\r"
+expect -re {Pass/Fail/Skip\? \(p/f/s\)}
+send "s\r"
+expect -re {Pass/Fail/Skip\? \(p/f/s\)}
+send "s\r"
+expect -re {Pass/Fail/Skip\? \(p/f/s\)}
+send "s\r"
+expect -re {Pass/Fail/Skip\? \(p/f/s\)}
+send "s\r"
+expect -re {Pass/Fail/Skip\? \(p/f/s\)}
+send "s\r"
+expect -re {Pass/Fail/Skip\? \(p/f/s\)}
+send "s\r"
+expect -re {Pass/Fail/Skip\? \(p/f/s\)}
+send "s\r"
+expect eof
