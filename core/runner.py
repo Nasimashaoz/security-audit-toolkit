@@ -8,7 +8,7 @@ import json
 
 
 def get_available_frameworks(frameworks_dir: Path) -> list:
-    return [p.stem for p in frameworks_dir.glob("*.json")]
+    return sorted([p.stem for p in frameworks_dir.glob("*.json")])
 
 
 def load_checklist(frameworks_dir: Path, framework: str) -> dict:
